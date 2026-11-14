@@ -7,7 +7,7 @@ module UI
     class TextUI
         
         #Muestro estado completo del juego
-        def showGame(game_state)
+        def show_game(game_state)
             puts "\n" + "="*60
             puts "                     IRRGARTEN                     "
             puts "="*60

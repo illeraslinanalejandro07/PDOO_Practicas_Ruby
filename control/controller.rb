@@ -1,4 +1,4 @@
-#enconding:utf-8
+#encoding:utf-8
 
 module Control
     class Controller
@@ -16,7 +16,7 @@ module Control
             #mientras no se haya acabado el juego, repito
             while !end_of_game 
                 #muestro el estado actual y paso el game_state
-                @view.showGame(@game.game_state)
+                @view.show_game(@game.game_state)
 
                 #registro la direccion elegida por el jugador
                 direction = @view.next_move
@@ -26,7 +26,7 @@ module Control
             end
 
             #cuando alguien llega, muestro el estado final del tablero
-            @view.showGame(@game.game_state)
+            @view.show_game(@game.game_state)
         end
     end
 end
