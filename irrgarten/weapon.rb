@@ -1,31 +1,25 @@
 #encoding:utf-8
 
+require_relative 'combat_element'
+
 module Irrgarten
-    class Weapon 
+    class Weapon < CombatElement
+        #Las subclases sí se pueden instanciar
+        public_class_method :new
+
         #Constructor de clase con parametros
         def initialize(power, uses)
-            @power = power
-            @uses = uses
+            super(power, uses)
         end
 
-        #Metodo atacar
+        #Metodo atacar (delega en produce_effect)
         def attack
-            if @uses > 0
-                @uses -= 1
-                return @power
-            else
-                return 0.0
-            end
+            produce_effect
         end
 
         #Metodo toString
         def to_s
-            "W[#{@power}, #{@uses}]"
-        end
-
-        #Decision de descarte
-        def discard
-            Dice.discard_element(@uses)
+            "W" + super
         end
     end
 end

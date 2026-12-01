@@ -2,6 +2,7 @@
 
 require_relative 'dice'
 require_relative 'player'
+require_relative 'fuzzy_player'
 require_relative 'monster'
 require_relative 'labyrinth'
 require_relative 'game_state'
@@ -159,10 +160,20 @@ module Irrgarten
 
             if resurrect
                 @current_player.resurrect
+                convert_to_fuzzy
                 log_resurrected
             else
                 log_player_skip_turn
             end
+        end
+
+        #P4: el jugador resucitado se sustituye por un FuzzyPlayer en todos
+        #los sitios donde se guarda una referencia a él
+        def convert_to_fuzzy
+            fuzzy = FuzzyPlayer.new(@current_player)
+            @players[@current_player_index] = fuzzy
+            @labyrinth.replace_player(@current_player, fuzzy)
+            @current_player = fuzzy
         end
 
         def log_player_won

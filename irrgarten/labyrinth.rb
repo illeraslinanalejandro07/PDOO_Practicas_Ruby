@@ -55,6 +55,16 @@ module Irrgarten
             end
         end
 
+        #P4: sustituye en el laberinto un jugador por otro (al convertirlo en FuzzyPlayer)
+        def replace_player(old_player, new_player)
+            row = old_player.row
+            col = old_player.col
+
+            if pos_ok(row, col) && @players[row][col] == old_player
+                @players[row][col] = new_player
+            end
+        end
+
         #Se implementará en la P3
         def put_player(direction, player)
             old_row = player.row

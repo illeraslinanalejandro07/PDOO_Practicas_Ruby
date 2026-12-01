@@ -80,5 +80,15 @@ module Irrgarten
             prob_discard = (MAX_USES - uses_left).to_f / MAX_USES
             @generator.rand < prob_discard
         end
+
+        #P4: devuelve la dirección preferente con probabilidad proporcional
+        #a la inteligencia; si no, una dirección válida al azar
+        def self.next_step(preference, valid_moves, intelligence)
+            if @generator.rand < intelligence / MAX_INTELLIGENCE || valid_moves.empty?
+                preference
+            else
+                valid_moves[@generator.rand(valid_moves.size)]
+            end
+        end
     end
 end

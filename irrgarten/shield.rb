@@ -1,31 +1,25 @@
 #encoding:utf-8
 
+require_relative 'combat_element'
+
 module Irrgarten
-    class Shield
+    class Shield < CombatElement
+        #Las subclases sí se pueden instanciar
+        public_class_method :new
+
         #Constructor con parametros
         def initialize(protection, uses)
-            @protection = protection
-            @uses = uses
+            super(protection, uses)
         end
 
-        #Metodo protect 
+        #Metodo protect (delega en produce_effect)
         def protect
-            if @uses > 0
-                @uses -= 1
-                return @protection
-            else
-                return 0.0
-            end
+            produce_effect
         end
 
         #Metodo toString
         def to_s
-            "S[#{@protection}, #{@uses}]"
-        end
-
-        #Decision de descarte
-        def discard
-            Dice.discard_element(@uses)
+            "S" + super
         end
     end
 end
